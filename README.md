@@ -1,66 +1,67 @@
 # Gerenciador de Backlog de Jogos
 
-Projeto desenvolvido na disciplina de **Raciocínio Computacional** aplicando conceitos fundamentais de lógica de programação em Python.
-
-O sistema permite gerenciar uma lista pessoal de jogos para zerar, com operações completas de CRUD e persistência de dados entre sessões.
-
----
+Aplicação de linha de comando em Python para organizar sua lista de jogos a zerar, com operações completas de CRUD e persistência em arquivo JSON.
 
 ## Funcionalidades
 
-- Adição de um ou vários jogos de uma vez
-- Listagem de todos os jogos cadastrados com gênero e histórico de edições
-- Atualização de nome ou gênero com registro automático no histórico
-- Remoção de jogos da lista
-- Persistência via arquivo JSON — a lista é salva e restaurada entre sessões
-- Validação de entradas e tratamento de erros
-
----
-
-## Comandos
-
-| Comando  | Descrição                              |
-|----------|----------------------------------------|
-| ADD      | Adiciona um ou mais jogos à lista      |
-| LIST     | Exibe todos os jogos cadastrados       |
-| UPDATE   | Edita o nome ou gênero de um jogo      |
-| DELETE   | Remove um jogo da lista                |
-| ABOUT    | Exibe informações sobre o programa     |
-| QUIT     | Salva e encerra o programa             |
-
----
-
-## Conceitos aplicados
-
-- **Laços e condicionais**: controle do fluxo do menu principal
-- **Listas e dicionários**: armazenamento estruturado dos dados
-- **Funções**: separação das responsabilidades de leitura e escrita
-- **Persistência em JSON**: dados salvos no arquivo `portfolio.json`
-- **Tratamento de erros**: blocos `try/except` para entradas inválidas
-
----
+- **Adicionar** jogos com título, plataforma, gênero, status e nota pessoal (0 a 10)
+- **Listar** todos os jogos cadastrados
+- **Filtrar** por status: `quero jogar`, `jogando` ou `zerado`
+- **Atualizar** status e nota de um jogo existente
+- **Remover** jogos da lista
+- **Estatísticas**: total de jogos, distribuição por status e nota média
+- **Persistência automática**: os dados são salvos em `jogos.json` a cada alteração e recarregados ao iniciar
 
 ## Como executar
 
-1. Clone o repositório:
+Requer **Python 3.10** ou superior. Nenhuma dependência externa.
+
 ```bash
-git clone https://github.com/felipeminusso-dev/gerenciador-backlog-jogos.git
+git clone https://github.com/felipeminusso-dev/ListaDeJogosParaZerar.git
+cd ListaDeJogosParaZerar
+python ListaDeJogosParaZerar.py
 ```
 
-2. Execute o script:
-```bash
-python AS2.py
+## Exemplo de uso
+
+```
+=== GERENCIADOR DE BACKLOG DE JOGOS ===
+1. Adicionar jogo
+2. Listar jogos
+3. Filtrar por status
+4. Atualizar jogo
+5. Remover jogo
+6. Estatísticas
+7. Sair
+Escolha uma opção: 1
+
+Título: Elden Ring
+Plataforma (PC, PS5, Xbox, Switch...): PS5
+Gênero: RPG
+Status (quero jogar / jogando / zerado): jogando
+Nota pessoal (0 a 10, Enter para pular): 10
+✓ 'Elden Ring' adicionado com sucesso!
 ```
 
----
+## Estrutura de dados
+
+Cada jogo é armazenado como um objeto JSON:
+
+```json
+{
+  "titulo": "Elden Ring",
+  "plataforma": "PS5",
+  "genero": "RPG",
+  "status": "jogando",
+  "nota": 10.0
+}
+```
 
 ## Tecnologias
 
 - Python 3
-- JSON (biblioteca padrão)
+- JSON para persistência
 
 ---
 
-## Sobre
-
-Projeto acadêmico do 1º semestre — disciplina de Raciocínio Computacional.
+Projeto de estudo focado em estruturas de dados, manipulação de arquivos e operações CRUD.
